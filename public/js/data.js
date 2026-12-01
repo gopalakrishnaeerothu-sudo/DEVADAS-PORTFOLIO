@@ -134,6 +134,26 @@ const LOOKBOOK = [
 ];
 
 /* ---------------------------------------------------------------------
+   INSTAGRAM REELS (played inside the site with Instagram's own player)
+   HOW TO ADD A REEL: open the reel on Instagram → ⋯ / Share → Copy link,
+   then paste the link below as a new line in quotes. Order = order on site.
+   Links from collab reels on other accounts work too.
+   --------------------------------------------------------------------- */
+const REELS = [
+  "https://www.instagram.com/reel/DUryZbnkxJe/",
+  "https://www.instagram.com/reel/DYexuh7IiDt/",
+  "https://www.instagram.com/reel/DWq84bkj6BM/",
+  "https://www.instagram.com/reel/DWijiFtDxxa/",
+  "https://www.instagram.com/reel/DWNmWyrk4O_/",
+  "https://www.instagram.com/reel/DV8EisNk2rL/",
+  "https://www.instagram.com/reel/DVtHgO-kxzG/",
+  "https://www.instagram.com/reel/DVrAnfUj2Sv/",
+  "https://www.instagram.com/reel/DVQKFwbiD50/",
+  "https://www.instagram.com/reel/DVLnDsViODG/",
+  "https://www.instagram.com/reel/DVK2EdWCBAa/"
+];
+
+/* ---------------------------------------------------------------------
    PHOTO GALLERY ("All photos" grid + film strips)
    --------------------------------------------------------------------- */
 const GALLERY = [

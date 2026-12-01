@@ -116,6 +116,31 @@
     });
   }
 
+  // Reels: each Instagram link becomes an embedded Instagram player (lazy-loaded)
+  const reelsTrack = $("#reelsTrack");
+  if (reelsTrack) {
+    const list = typeof REELS !== "undefined" ? REELS : [];
+    const codes = list
+      .map((u) => (String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/) || [])[1])
+      .filter((code, i, arr) => code && arr.indexOf(code) === i);
+    reelsTrack.innerHTML = codes.map((code, i) => `
+      <div class="reel-card">
+        <iframe src="https://www.instagram.com/reel/${esc(code)}/embed/" title="Instagram reel ${i + 1} by ${esc(SITE.name)}"
+          loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen scrolling="no"></iframe>
+      </div>`).join("");
+    const section = $("#reels");
+    if (!codes.length) section.hidden = true;
+    const byCard = (dir) => {
+      const card = $(".reel-card", reelsTrack);
+      reelsTrack.scrollBy({ left: dir * (card ? card.offsetWidth + 24 : 360), behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    $("#reelsPrev").addEventListener("click", () => byCard(-1));
+    $("#reelsNext").addEventListener("click", () => byCard(1));
+    if (SITE.contact.instagram) {
+      $("#reelsMore").innerHTML = `<a href="${esc(SITE.contact.instagram)}" target="_blank" rel="noopener" class="btn btn-flow"><span>See all reels on Instagram</span></a>`;
+    }
+  }
+
   // shared with hero.js
   window.RK = { esc, setImg, placeholder };
 
